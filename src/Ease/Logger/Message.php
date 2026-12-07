@@ -176,7 +176,7 @@ class Message
     {
         if (\is_object($caller)) {
             if (method_exists($caller, 'getMyKey')) {
-                $callerName = \Ease\Euri::fromObject($caller);
+                $callerName = preg_replace('~^ease://~', '', \Ease\Euri::fromObject($caller));
             } else {
                 $callerName = method_exists($caller, 'getObjectName') ? $caller->getObjectName() : $caller::class;
             }

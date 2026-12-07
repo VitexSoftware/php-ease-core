@@ -88,15 +88,15 @@ class MessageTest extends \PHPUnit\Framework\TestCase
     {
         $this->assertEquals('plain', Message::getCallerName('plain'));
 
-        // Object with getMyKey() is rendered as EaseURI
+        // Object with getMyKey() is rendered as EaseURI without the scheme
         $brick = new \Ease\Brick();
         $brick->setMyKey(42);
         $this->assertEquals(
-            'ease://Ease/Brick#42',
+            'Ease/Brick#42',
             Message::getCallerName($brick),
         );
         $this->assertEquals(
-            \Ease\Euri::fromObject($brick),
+            substr(\Ease\Euri::fromObject($brick), \strlen('ease://')),
             Message::getCallerName($brick),
         );
 
