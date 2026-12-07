@@ -80,4 +80,29 @@ class MessageTest extends \PHPUnit\Framework\TestCase
         $this->assertEquals('ℹ', Message::getTypeUnicodeSymbol('info'));
         $this->assertEquals('🤔', Message::getTypeUnicodeSymbol('anythingelse'));
     }
+
+    /**
+     * @covers \Ease\Logger\Message::getCallerName
+     */
+    public function testGetCallerName(): void
+    {
+        $this->assertEquals('plain', Message::getCallerName('plain'));
+
+        // Object with getMyKey() is rendered as EaseURI
+        $brick = new \Ease\Brick();
+        $brick->setMyKey(42);
+        $this->assertEquals(
+            'ease://Ease/Brick#42',
+            Message::getCallerName($brick),
+        );
+        $this->assertEquals(
+            \Ease\Euri::fromObject($brick),
+            Message::getCallerName($brick),
+        );
+
+        // Object without getMyKey() falls back to its object name / class
+        $this->assertEquals(\stdClass::class, Message::getCallerName(new \stdClass()));
+        $atom = new \Ease\Atom();
+        $this->assertEquals($atom->getObjectName(), Message::getCallerName($atom));
+    }
 }

@@ -72,7 +72,7 @@ class BrickTest extends SandTest
         $this->object->setMyKey(123);
         $this->object->setObjectName();
         $this->assertEquals(
-            '123@'.\get_class($this->object),
+            '123@'.\Ease\Euri::fromObject($this->object),
             $this->object->getObjectName(),
         );
         $this->object->setObjectName('customBrick');

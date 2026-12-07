@@ -175,7 +175,11 @@ class Message
     public static function getCallerName($caller): string
     {
         if (\is_object($caller)) {
-            $callerName = method_exists($caller, 'getObjectName') ? $caller->getObjectName() : $caller::class;
+            if (method_exists($caller, 'getMyKey')) {
+                $callerName = \Ease\Euri::fromObject($caller);
+            } else {
+                $callerName = method_exists($caller, 'getObjectName') ? $caller->getObjectName() : $caller::class;
+            }
         } else {
             $callerName = (string) $caller;
         }
