@@ -389,7 +389,7 @@ class User extends Anonym
      */
     public function getPermission(?string $permKeyword = null): ?string
     {
-        return $this->permissions[$permKeyword] ?? null;
+        return $this->permissions[$permKeyword ?? ''] ?? null;
     }
 
     /**

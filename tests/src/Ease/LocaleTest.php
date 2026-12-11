@@ -110,7 +110,14 @@ class LocaleTest extends \PHPUnit\Framework\TestCase
      */
     public function testBrowserLocale(): void
     {
-        $this->assertEquals('C', Locale::browserLocale());
+        $original = $_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? null;
+        unset($_SERVER['HTTP_ACCEPT_LANGUAGE']);
+
+        $this->assertEquals('en_US', Locale::browserLocale());
+
+        if ($original !== null) {
+            $_SERVER['HTTP_ACCEPT_LANGUAGE'] = $original;
+        }
     }
 
     /**

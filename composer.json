@@ -28,7 +28,7 @@
         "vitexsoftware/ease-framework": "*"
     },
     "require": {
-        "php": ">=7",
+        "php": ">=8.2",
         "ext-intl": "*",
         "pear/mail": ">=2.0.0",
         "pear/mail_mime": ">=1.10.12",
@@ -36,7 +36,7 @@
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
-        "phpunit/phpunit": "*",
+        "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0",
         "phpstan/phpstan": "*",
         "friendsofphp/php-cs-fixer": "^3.92",
         "ergebnis/composer-normalize": "^2.50",
